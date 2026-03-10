@@ -1,0 +1,47 @@
+@model List<DemoApp.Models.User>
+@{
+    ViewData["Title"] = "Admin Panel";
+    var isActualAdmin = User.IsInRole("admin");
+}
+
+<div class="card" style="@(!isActualAdmin ? "border:2px solid #e74c3c" : "")">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <h2>Admin Panel - All Users</h2>
+        @if (!isActualAdmin)
+        {
+            
+        }
+    </div>
+
+    @if (!isActualAdmin)
+    {
+        <div class="alert-danger" style="margin-bottom:1.5rem">
+            <strong>Broken Access Control:</strong> You are logged in as
+            <strong>@User.Identity?.Name</strong> but can see ALL user data
+            including salaries and passwords. The <code>[Authorize]</code> attribute only
+            checks authentication, not the required "admin" role.
+        </div>
+    }
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Username</th><th>Salary</th><th>Role</th><th>Password</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.Username</td>
+                    <td style="color:#c0392b;font-weight:600">@u.Salary</td>
+                    <td><span class="badge @(u.Role == "admin" ? "badge-admin" : "badge-user")">@u.Role</span></td>
+                    <td style="color:#c0392b;font-family:monospace">@u.Password</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div style="margin-top:1.5rem">
+        <a class="btn btn-primary" href="/Home/Dashboard">← Dashboard</a>
+    </div>
+</div>

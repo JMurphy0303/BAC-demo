@@ -1,0 +1,43 @@
+@model DemoApp.Models.User
+@{
+    ViewData["Title"] = "Dashboard";
+}
+@inject AppConfig Config
+
+@if (Config.Hardened)
+{
+    <div style="background:#1a7a3c;color:white;padding:0.6rem 1.2rem;border-radius:6px;margin-bottom:1rem;font-size:0.88rem;font-weight:600">
+        HARDENED MODE
+    </div>
+}
+else
+{
+    <div style="background:#c0392b;color:white;padding:0.6rem 1.2rem;border-radius:6px;margin-bottom:1rem;font-size:0.88rem;font-weight:600">
+        VULNERABLE MODE
+    </div>
+}
+
+<div class="card">
+    <h2 style="margin-bottom:0.5rem">Welcome back, @Model!.FullName</h2>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:1rem">Quick Links</h3>
+    <a class="btn btn-primary" href="/Home/Profile?id=@Model.Id" style="margin-right:0.75rem">My Profile</a>
+    @if (Model.Role == "admin")
+    {
+        <a class="btn btn-primary" href="/Home/AdminPanel">Admin Panel</a>
+    }
+</div>
+
+<div class="card" style="background:#fffbea;border:1px solid #f0c040;">
+    <h4 style="margin-bottom:0.5rem">Try These URLs</h4>
+    <p style="font-size:0.88rem;color:#555;line-height:1.8">
+        Your user ID is <strong>@Model.Id</strong>. Try changing the <code>id</code> parameter:<br />
+        <code>/Home/Profile?id=1</code> &nbsp;
+        <code>/Home/Profile?id=2</code> &nbsp;
+        <code>/Home/Profile?id=3</code> &nbsp;
+        <code>/Home/Profile?id=4</code><br /><br />
+        Also try visiting: <code> /Home/AdminPanel, </code>even as a regular user.
+    </p>
+</div>

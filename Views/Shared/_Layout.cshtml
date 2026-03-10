@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]IDOR</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #333; }
+        nav { background: #1a3c5e; color: white; padding: 0 2rem; display: flex; align-items: center; height: 56px; gap: 2rem; }
+        nav a { color: #a8c8e8; text-decoration: none; font-size: 0.9rem; }
+        nav a:hover { color: white; }
+        nav .brand { font-weight: 700; font-size: 1.1rem; color: white; margin-right: auto; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); padding: 2rem; margin-bottom: 1.5rem; }
+        .btn { display: inline-block; padding: 0.5rem 1.4rem; border-radius: 5px; border: none; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
+        .btn-primary { background: #1a3c5e; color: white; }
+        .btn-primary:hover { background: #254f7a; }
+        .alert-danger { background: #fdecea; border: 1px solid #e74c3c; color: #c0392b; padding: 0.75rem 1rem; border-radius: 5px; margin-bottom: 1rem; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: #1a3c5e; color: white; padding: 0.6rem 1rem; text-align: left; }
+        td { padding: 0.6rem 1rem; border-bottom: 1px solid #eee; }
+        tr:hover td { background: #f8f9fa; }
+        .badge { padding: 2px 8px; border-radius: 3px; font-size: 0.75rem; font-weight: 600; }
+        .badge-admin { background: #fdecea; color: #c0392b; }
+        .badge-user  { background: #e8f4fd; color: #1a3c5e; }
+    </style>
+</head>
+<body>
+    <nav>
+        <span class="brand">IDOR</span>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/Home/Dashboard">Dashboard</a>
+            <a href="/Home/Profile?id=@User.FindFirst("UserId")?.Value">My Profile</a>
+            @if (User.IsInRole("admin"))
+            {
+                <a href="/Home/AdminPanel">Admin Panel</a>
+            }
+            <a href="/Account/Logout">Logout (@User.Identity.Name)</a>
+        }
+    </nav>
+    <div class="container">
+        @RenderBody()
+    </div>
+</body>
+</html>

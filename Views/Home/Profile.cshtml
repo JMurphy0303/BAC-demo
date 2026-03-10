@@ -1,0 +1,29 @@
+@model DemoApp.Models.User
+@{
+    ViewData["Title"] = "User Profile";
+    var currentUserId = int.Parse(User.FindFirst("UserId")!.Value);
+    var isOwnProfile = (currentUserId == Model.Id);
+}
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+        <h2>User Profile</h2>
+        @if (!isOwnProfile)
+        {
+            <span style="background:#fdecea;color:#c0392b;padding:4px 12px;border-radius:4px;font-size:0.8rem;font-weight:600">
+                Viewing another user's profile (IDOR)
+            </span>
+        }
+    </div>
+
+    <table>
+        <tr><td><strong>ID</strong></td><td>@Model.Id</td></tr>
+        <tr><td><strong>Username</strong></td><td>@Model.Username</td></tr>
+        <tr><td><strong>Salary</strong></td><td style="color:#c0392b;font-weight:600">@Model.Salary</td></tr>
+        <tr><td><strong>Role</strong></td><td><span class="badge @(Model.Role == "admin" ? "badge-admin" : "badge-user")">@Model.Role</span></td></tr>
+    </table>
+
+    <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+        <a class="btn btn-primary" href="/Home/Dashboard">← Dashboard</a>
+    </div>
+</div>
